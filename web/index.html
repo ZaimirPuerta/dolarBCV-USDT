@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <title>Monitor USDT-VES P2P</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="icon-192x192.png" type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <h1>Monitor USDT-VES P2P <span style="font-size: 0.9rem;">Binance</span></h1>
+        <div class="header-info center">
+            <div class="bcv-price-container">
+                <p>Precio BCV Oficial: <span id="bcv-price">Cargando...</span></p>
+            </div>
+        </div>
+
+        <div class="grid-container">
+            <div class="card sell-card">
+                <h2>Venta de USDT</h2>
+                <div class="price-item">
+                    <p class="label">Más Alto:</p>
+                    <p class="price resalt-red" id="sell-max">Cargando...</p>
+                </div>
+                <div class="price-item">
+                    <p class="label">Promedio:</p>
+                    <p class="price" id="sell-avg">Cargando...</p>
+                </div>
+                <div class="price-item">
+                    <p class="label">Más Bajo:</p>
+                    <p class="price" id="sell-min">Cargando...</p>
+                </div>
+                <hr>
+                <div class="ratio-item">
+                    <p class="label">Ratio Venta (Máximo):</p>
+                    <p class="ratio resalt-red" id="sell-ratio-max">Cargando...</p>
+                </div>
+                <div class="ratio-item">
+                    <p class="label">Ratio Venta (Media):</p>
+                    <p class="ratio" id="sell-ratio-avg">Cargando...</p>
+                </div>
+                <div class="ratio-item">
+                    <p class="label">Ratio Venta (Mínimo):</p>
+                    <p class="ratio" id="sell-ratio-min">Cargando...</p>
+                </div>
+            </div>
+
+            <div class="card buy-card">
+                <h2>Compra de USDT</h2>
+                <div class="price-item">
+                    <p class="label">Más Alto:</p>
+                    <p class="price" id="buy-max">Cargando...</p>
+                </div>
+                <div class="price-item">
+                    <p class="label">Promedio:</p>
+                    <p class="price" id="buy-avg">Cargando...</p>
+                </div>
+                <div class="price-item">
+                    <p class="label">Más Bajo:</p>
+                    <p class="price resalt-green" id="buy-min">Cargando...</p>
+                </div>
+                <hr>
+                <div class="ratio-item">
+                    <p class="label">Ratio Compra (Máximo):</p>
+                    <p class="ratio" id="buy-ratio-max">Cargando...</p>
+                </div>
+                <div class="ratio-item">
+                    <p class="label">Ratio Compra (Media):</p>
+                    <p class="ratio" id="buy-ratio-avg">Cargando...</p>
+                </div>
+                <div class="ratio-item">
+                    <p class="label">Ratio Compra (Mínimo):</p>
+                    <p class="ratio resalt-green" id="buy-ratio-min">Cargando...</p>
+                </div>
+            </div>
+        </div>
+        <br>
+        <div class="info-filters card">
+            <p><strong>Datos de la solicitud a la api de binance</strong></p>
+            <p>Método de Pago: <span class="value">Pago Móvil</span></p>
+            <p>Monto Máximo: <span id="max-amount" class="value">Cargando...</span></p>
+        </div>
+         <div id="error-message" class="error-message" style="display: none;"></div>
+        <div class="footer">
+            <p>Actualizando en <span id="countdown">10</span> segundos...</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script type="application/javascript">
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                .then(registration => {
+                    console.log('Service Worker registrado con éxito:', registration);
+                })
+                .catch(error => {
+                    console.error('Fallo al registrar Service Worker:', error);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
